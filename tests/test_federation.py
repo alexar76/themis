@@ -127,3 +127,21 @@ def test_the_catalogue_row_names_the_admission_capability(client):
     assert row["capability_id"] == "agent.security.supply-chain.audit@v1"
     assert row["product_id"] == "themis"
     assert isinstance(row["p50_latency_ms"], int)
+
+
+def test_the_discovery_documents_state_their_validity_and_everything_else_stays_no_store(client):
+    """dawn@ietf.org, 2026-11-26 (REQ-PROP-5/6): this node's signed catalogue went out as
+    `no-store`, so a hub held its entries only two crawls after a failed read. The two public
+    discovery documents now state max-age, stale-if-error and a weak ETag (304 on a match); the
+    ETag survives re-signing. Every other response is still no-store."""
+    c, _agent = client
+    for path, max_age in (("/ai-market/v2/manifest", 300), ("/.well-known/ai-market.json", 60)):
+        first = c.get(path)
+        etag = first.headers["etag"]
+        assert etag.startswith('W/"')
+        assert first.headers["cache-control"] == f"public, max-age={max_age}, stale-if-error=172800"
+        assert c.get(path).headers["etag"] == etag  # re-signed, same content
+        again = c.get(path, headers={"If-None-Match": etag})
+        assert again.status_code == 304 and again.content == b""
+        assert c.get(path, headers={"If-None-Match": '"something-else"'}).status_code == 200
+    assert c.get("/health").headers["cache-control"] == "no-store"
