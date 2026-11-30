@@ -223,8 +223,8 @@ def mcp_verdict(package: str | None = None, endpoint: str | None = None) -> JSON
     agent.security.mcp.verdict@v1). See mcp_verdict.py for the policy."""
     try:
         query = parse_query(package, endpoint)
-    except BadQuery as exc:
-        return JSONResponse({"detail": str(exc)}, status_code=400)
+    except BadQuery:
+        return JSONResponse({"detail": "invalid verdict query"}, status_code=400)
     key = json.dumps(query, sort_keys=True)
     result = MCP_CACHE.get(key)
     if result is None:
