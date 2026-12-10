@@ -4,7 +4,7 @@
 <p align="center">
   <a href="https://github.com/alexar76/themis/actions/workflows/test.yml"><img src="https://github.com/alexar76/themis/actions/workflows/test.yml/badge.svg" alt="CI" /></a>
   <img src="https://img.shields.io/badge/python-%3E%3D3.11-3776AB" alt="Python >=3.11" />
-  <img src="https://img.shields.io/badge/tests-84%20passing-4c1" alt="84 tests passing" />
+  <img src="https://img.shields.io/badge/tests-157%20passing-4c1" alt="157 tests passing" />
   <img src="https://img.shields.io/badge/coverage-98%25%2B-4c1" alt="Coverage above 98%" />
   <img src="https://img.shields.io/badge/docs-EN%20RU%20ES%20FR%20ZH-9c70ff" alt="Documentation in 5 languages" />
   <img src="https://img.shields.io/badge/AIMarket-Protocol%20v2-35e7ff" alt="AIMarket Protocol v2" />
