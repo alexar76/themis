@@ -7,6 +7,7 @@
   "publisher_id": "community",
   "provider_pubkey": "8E1KXdnI768k7rePSIncCIJyDcTBdVSRDDp8uT51h8o=",
   "price_per_call_usd": 0.02,
+  "representative_queries": ["audit an agent's software supply chain", "check an MCP server package before admission", "supply chain risk of an agent tool"],
   "input_schema": {
     "type": "object",
     "required": [
