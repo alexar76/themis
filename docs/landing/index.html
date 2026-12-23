@@ -1352,12 +1352,7 @@ footer{border-top:1px solid var(--brd);padding:var(--s5) 0 var(--s6);position:re
 
   let initial = new URLSearchParams(location.search).get('lang');
   if (!initial) { try { initial = localStorage.getItem('themis-lang'); } catch (_) {} }
-  if (!initial) {
-    const preferred = (navigator.languages || [navigator.language || 'en']).map((code) =>
-      String(code).slice(0, 2).toLowerCase()
-    );
-    initial = preferred.find((code) => code === 'en' || DICT[code]) || 'en';
-  }
+  if (!initial) initial = 'en';
   apply(initial, false);
 })();
 </script>
